@@ -1,0 +1,22 @@
+---
+config:
+  layout: fixed
+  look: classic
+---
+flowchart TD
+    db1[("LSEG/Refinitiv QA Direct")] --> db4[("Curated Datasets")]
+    db2[("Bespoke Datasets")] --> db4
+    db3[("Security Mastering")] --> db4
+    db4 --> SL["Strategy Library"]
+    SL --> sg[["Factors/Signals Calculations"]]
+    sg L_sg_db5_0@--> db5[("Factors/Signal Store")]
+    db5 --> n1[["Portfolio Construction (Optimizer)"]]
+    n4[("Holdings/Base Portfolio")] --> n1
+    n5["Rebalanced Portfolio/book"] -.-> n4
+    n1 --> n5
+    n6["Rebalancing Constraints (Risk Targets, Leverage Limits, Greeks targets)"] --> n1
+    SL@{ shape: dbl-circ}
+    n5@{ shape: rounded}
+    n6@{ shape: paper-tape}
+    style n4 stroke-width:1px,stroke-dasharray: 1
+    L_sg_db5_0@{ animation: none }
